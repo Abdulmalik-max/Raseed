@@ -6,7 +6,6 @@ import {
   Gamepad2,
   Lock,
   type LucideIcon,
-  MousePointer2,
   ShieldCheck,
   Sparkles,
   Star,
@@ -245,15 +244,6 @@ export default function LandingPage() {
                 <CheckCircle2 size={15} className="text-brand-light" aria-hidden="true" />
                 ضمان استرجاع كامل 100%
               </span>
-              <button
-                type="button"
-                className="noir-tubes-hint-btn"
-                onClick={() => window.dispatchEvent(new CustomEvent('raseed:randomize-tubes'))}
-                title="تغيير ألوان الإضاءة ثلاثية الأبعاد"
-              >
-                <MousePointer2 size={13} aria-hidden="true" />
-                <span>خلفية 3D تفاعلية • انقر لتغيير الألوان</span>
-              </button>
             </div>
           </div>
 
