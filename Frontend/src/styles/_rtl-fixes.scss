@@ -1,0 +1,120 @@
+// =========================================================
+// RASEED RTL Logical Fixes, Responsive Bottom Sheets & Print
+// =========================================================
+
+[dir='rtl'] .toast-app {
+  inset-inline-start: 50%;
+  transform: translate(50%, 24px);
+
+  &.show {
+    transform: translate(50%, 0);
+  }
+}
+
+// Mobile full-screen bottom-sheet modals below 640px (§3.3)
+@media (max-width: 639.98px) {
+  .raseed-modal .modal-dialog {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    align-items: flex-end;
+    max-width: 100%;
+  }
+
+  .raseed-modal .modal-content {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    max-height: 92dvh;
+    width: 100%;
+  }
+}
+
+// Track Order Stepper RTL
+.track-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  position: relative;
+  margin: 1.5rem 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    inset-inline: 10%;
+    height: 2px;
+    background: var(--surface-3);
+    z-index: 1;
+  }
+}
+
+.track-stepper-line-active {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 10%;
+  width: 80%;
+  height: 2px;
+  background: var(--brand);
+  z-index: 2;
+}
+
+.track-step-node {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+
+  &.completed .track-step-circle {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+}
+
+.track-step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+// Print stylesheet forces light mode (§3.11.5)
+@media print {
+  :root,
+  [data-bs-theme='dark'],
+  [data-bs-theme='light'] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f5f7fa;
+    --text: #111827;
+    --text-secondary: #4a5568;
+    --border: #c8d3e0;
+  }
+
+  .app-header,
+  .app-footer,
+  .toast-app {
+    display: none !important;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
